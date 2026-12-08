@@ -30,7 +30,7 @@ Open models from the ☰ menu, drag files onto the window, or pass them on the c
 ## Features
 
 ### Files
-- **Open:** STL (text and binary), OBJ with MTL colours, PLY, 3MF, and pictures (PNG, JPG, BMP, TGA, GIF, WebP).
+- **Open:** STL (text and binary), OBJ with MTL colours, PLY, 3MF, pictures (PNG, JPG, BMP, TGA, GIF, WebP), and 2D drawings (DXF / SVG — drop them in or open them, and the Import 2D tool places and extrudes them).
 - **Save and export:** 3MF projects, STL, OBJ and PLY, or just the selected objects.
 - **Print (Ctrl+P):** one window that checks the plate before you print (parts off or below the plate, too big for the printer, open meshes, overhangs that need supports, thin walls), with a one-click fix for each, then **opens the plate in your slicer**. It finds Bambu Studio, OrcaSlicer, ElegooSlicer, PrusaSlicer, UltiMaker Cura, Creality Print and others, or uses the app your computer opens 3MF files with.
 - **Slicer projects:** reads and writes Bambu Studio, OrcaSlicer and PrusaSlicer 3MF files, keeping objects, parts, colours, painted areas and negative parts.
@@ -71,6 +71,8 @@ Open models from the ☰ menu, drag files onto the window, or pass them on the c
 - **Cut with a plane**, with optional **pegs or dowels** so the halves fit back together.
 - **Split to fit the printer:** a model too big for your printer is cut into pieces that fit (turned if that saves pieces), with pegs or dowels, and laid out ready to print.
 - **Combine** objects into one without a boolean, **separate** an object into its loose parts, or separate selected faces.
+- **Section 2D → CAD round trip:** cut a heavy mesh with a plane and export the profile as **DXF or SVG in millimetres**, with adjustable curve fitting (straight runs merge into single lines, round ones become true arcs — bulges in DXF, `A` commands in SVG); the file carries the plane's 3D anchor (origin and axes, as a `999` comment / `SIMPLY3D_REF` layer in DXF, `data-simply3d-*` attributes and `<metadata>` in SVG). Model on the profile in your CAD program **without moving the sketch origin**, extrude, export STL / 3MF, then *Import & align*: the mesh lands back onto the original cut, millimetre-exact, with an adjustable offset along the normal for a clean boolean. Works without B-Rep conversion — the mesh never leaves triangle land.
+- **Import 2D (DXF / SVG) → 3D:** bring a 2D drawing in, see it on the plate while you drag it into place (X / Y / Z, rotation, scale), then extrude it into a new part, join it onto an object or cut it out of one — a live preview shows the solid before you apply.
 
 ### Mesh tools
 - **Analysis and repair:** finds open edges, holes, non-manifold edges, flipped faces and loose parts, and fixes them in one click. Shows volume and surface area.
@@ -106,6 +108,7 @@ Open models from the ☰ menu, drag files onto the window, or pass them on the c
 - **Command search** (Ctrl+K) finds any action by name.
 - Notices tell you what just happened, with **Undo** right there. Right-click menus, progress bars with cancel, and preview before applying.
 - Dark and light themes.
+- **Interface languages:** English, Italian, French, Portuguese, Spanish and German; every language is one file (`crates/s3d-app/i18n/<code>.json`), and adding one needs no code change — see [crates/s3d-app/i18n/README.md](crates/s3d-app/i18n/README.md) for how to translate the whole app by translating a single file.
 - **Update check:** once a day at start-up Simply3D asks GitHub for the latest release and shows a button when a new version is out (turn it off in Settings; nothing else is sent). Help → Updates checks right away.
 
 ## Keyboard and mouse
